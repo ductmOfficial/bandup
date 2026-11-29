@@ -26,3 +26,6 @@ README.vi.md
 
 # Local PGlite databases
 .data/
+
+# Written by `next dev`; not part of the project
+apps/web/AGENTS.md
