@@ -4,7 +4,7 @@
 
 **BandUp** is a practice coach for the IELTS General Training test. You submit a letter, an essay or a speaking transcript, get sentence-by-sentence feedback with an estimated band range, and practise exactly the mistakes that feedback found.
 
-> Work in progress: the foundation (phase P0) is being built. See [docs/SPEC.md](docs/SPEC.md) for the scope and [PROGRESS.md](PROGRESS.md) for the steps.
+> Work in progress: the foundation (phase P0) is in place: sign-in by email link limited to an allowlist, light and dark themes, Vietnamese and English. See [docs/SPEC.md](docs/SPEC.md) for the scope and [PROGRESS.md](PROGRESS.md) for the steps.
 
 BandUp is not affiliated with IELTS, the British Council, IDP or Cambridge. Band estimates come from a language model and are never an official score.
 
@@ -29,11 +29,13 @@ BandUp is not affiliated with IELTS, the British Council, IDP or Cambridge. Band
 
 ```
 .
-├── apps/                       # web app (added in P0)
+├── apps/
+│   └── web/                    # Next.js app: / (Today), /settings, /sign-in
 ├── docs/
 │   ├── SPEC.md                 # product specification: scope, data model, phases
 │   └── adr/                    # architecture decision records
 ├── packages/
+│   ├── db/                     # @bandup/db: Drizzle schema, migrations, PostgreSQL or PGlite
 │   ├── eslint-config/          # @repo/eslint-config
 │   ├── prettier-config/        # @repo/prettier-config
 │   └── typescript-config/      # @repo/typescript-config
@@ -83,6 +85,17 @@ cp .env.example .env
 | `MAIL_FROM`             | no            | `BandUp <onboarding@resend.dev>`                    | Sender of the sign-in email                                                               |
 | `MAIL_OUTBOX`           | no            | none                                                | Writes emails to this file instead (tests)                                                |
 
+## Running
+
+```bash
+pnpm db:up                          # PostgreSQL in Docker; skip it with DATABASE_URL=pglite:.data/pglite
+pnpm build                          # the app imports the packages from their dist/ output
+pnpm --filter @bandup/db migrate    # create the tables
+pnpm dev                            # http://localhost:3000
+```
+
+Put your address in `BANDUP_ALLOWED_EMAILS`, then sign in at `/sign-in`. Without `RESEND_API_KEY`, the sign-in link is printed in the terminal that runs `pnpm dev`.
+
 ## Testing
 
 | Command                             | What it runs                                                                  |
@@ -109,15 +122,37 @@ pnpm format:check
 pnpm turbo run lint typecheck test build
 ```
 
+## Deployment
+
+Vercel for the app, [Neon](https://neon.tech) for PostgreSQL (Singapore), Resend for the sign-in email.
+
+- **Project settings.** Root directory `apps/web`, framework Next.js, **Node.js 24.x** (a new project defaults to a newer Node, and `pnpm install` then stops with `ERR_PNPM_UNSUPPORTED_ENGINE`).
+- **Build and migrate.** `apps/web/vercel.json` builds the workspace with Turborepo, then applies pending migrations to the database of that environment, so a deployment never runs against an older schema. Deployments are never seeded.
+- **Region.** Functions run in `sin1` (Singapore), next to the database; every query from another region adds a round trip across the Pacific.
+- **Databases.** Production and Preview use different Neon branches. The preview branch never holds a copy of production.
+- **Variables**, per Vercel environment (names only; values live in Vercel):
+
+| Variable                | Production                    | Preview                     |
+| ----------------------- | ----------------------------- | --------------------------- |
+| `DATABASE_URL`          | Neon pooled connection string | the preview branch's string |
+| `BETTER_AUTH_SECRET`    | its own value                 | a different value           |
+| `BANDUP_ALLOWED_EMAILS` | the learners' addresses       | the addresses that may test |
+| `RESEND_API_KEY`        | set                           | set                         |
+| `MAIL_FROM`             | set                           | set                         |
+| `BETTER_AUTH_URL`       | unset, or a custom domain     | unset                       |
+
+Without `BETTER_AUTH_URL`, sign-in links point at the production domain in production and at the branch URL in previews (see `apps/web/lib/site-url.ts`). `turbo.json` passes these variables through to the build.
+
 ## Troubleshooting
 
-| Symptom                                                      | Fix                                                                                 |
-| ------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
-| `pnpm install` fails with `ERR_PNPM_UNSUPPORTED_ENGINE`      | Wrong Node.js major: `nvm use` (Node.js 24), then install again                     |
-| `pnpm: command not found`, or a different pnpm version runs  | `corepack enable`, then open a new terminal; `pnpm -v` should print `12.14.0`       |
-| `pnpm db:up` fails with "port is already allocated"          | Another database uses 5434: change `POSTGRES_PORT` and the port in `DATABASE_URL`   |
-| A machine with little memory kills the build (exit code 137) | Run fewer tasks at once: `pnpm turbo run lint typecheck test build --concurrency=2` |
-| The commit is rejected                                       | The hook enforces [Conventional Commits](https://www.conventionalcommits.org)       |
+| Symptom                                                      | Fix                                                                                                                       |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm install` fails with `ERR_PNPM_UNSUPPORTED_ENGINE`      | Wrong Node.js major: `nvm use` (Node.js 24), then install again                                                           |
+| `pnpm: command not found`, or a different pnpm version runs  | `corepack enable`, then open a new terminal; `pnpm -v` should print `12.14.0`                                             |
+| The sign-in page says the email could not be sent            | In production a mail service is required: set `RESEND_API_KEY`. Locally, leave it empty and read the link in the terminal |
+| `pnpm db:up` fails with "port is already allocated"          | Another database uses 5434: change `POSTGRES_PORT` and the port in `DATABASE_URL`                                         |
+| A machine with little memory kills the build (exit code 137) | Run fewer tasks at once: `pnpm turbo run lint typecheck test build --concurrency=2`                                       |
+| The commit is rejected                                       | The hook enforces [Conventional Commits](https://www.conventionalcommits.org)                                             |
 
 ## Contributing workflow
 
