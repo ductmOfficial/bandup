@@ -3,6 +3,6 @@ import { defineConfig } from "eslint/config";
 import globals from "globals";
 
 export default defineConfig(next, {
-  files: ["*.config.{js,mjs,ts}"],
+  files: ["e2e/**/*.mjs", "*.config.{js,mjs,ts}"],
   languageOptions: { globals: globals.node },
 });

@@ -85,15 +85,23 @@ cp .env.example .env
 
 ## Testing
 
-| Command                             | What it runs                                         |
-| ----------------------------------- | ---------------------------------------------------- |
-| `pnpm test`                         | Vitest in every package                              |
-| `pnpm test:coverage`                | Tests with coverage                                  |
-| `pnpm lint` / `pnpm typecheck`      | ESLint (warnings fail) and `tsc --noEmit` everywhere |
-| `pnpm format:check` / `pnpm format` | Prettier check / write                               |
-| `pnpm build`                        | Build every package and app                          |
+| Command                             | What it runs                                                                  |
+| ----------------------------------- | ----------------------------------------------------------------------------- |
+| `pnpm test`                         | Vitest in every package                                                       |
+| `pnpm test:coverage`                | Tests with coverage                                                           |
+| `pnpm lint` / `pnpm typecheck`      | ESLint (warnings fail) and `tsc --noEmit` everywhere                          |
+| `pnpm format:check` / `pnpm format` | Prettier check / write                                                        |
+| `pnpm build`                        | Build every package and app                                                   |
+| `pnpm --filter web e2e`             | Playwright end-to-end tests with axe on a fresh PGlite database (build first) |
 
-What CI runs:
+The end-to-end tests start `next start` on port 3210 with a fresh PGlite database and sign in through the real email-link flow, reading the link from a test outbox. They need a build and a browser: Playwright's Chromium (`pnpm --filter web exec playwright install chromium`) or your Chrome through `CHROME_PATH`:
+
+```bash
+pnpm turbo run build
+CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" pnpm --filter web e2e
+```
+
+What CI runs (`Verify`; the `Browser` job then builds and runs the end-to-end tests):
 
 ```bash
 pnpm install --frozen-lockfile
