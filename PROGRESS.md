@@ -24,6 +24,7 @@ BandUp is a practice coach for IELTS-style writing and speaking. This repo was c
 | 2   | Rename to `bandup`, drop the sample package, PostgreSQL on port 5434       | `chore/setup`  | ✅     |
 | 3   | `apps/web` on Sen UI: light, dark or system theme, Vietnamese and English  | `feat/web-app` | ✅     |
 | 4   | `@bandup/db`: Drizzle schema for sign-in, migrations, PostgreSQL or PGlite | `feat/db`      | ✅     |
+| 5   | Sign-in by email link with Better Auth, limited to an allowlist            | `feat/auth`    | ✅     |
 
 ## Decisions
 
@@ -39,6 +40,11 @@ BandUp is a practice coach for IELTS-style writing and speaking. This repo was c
 | PGlite next to PostgreSQL                                   | The same Drizzle code runs on both; tests, E2E and Docker-free local runs use PGlite                                          |
 | Migrations only add                                         | Every deployment migrates before going live; renaming or dropping a column takes two releases                                 |
 | CI runs tests with coverage                                 | The 90% thresholds fail the build instead of only being reported                                                              |
+| Better Auth with magic links only                           | No passwords to store; the library owns sessions, tokens and rate limits. Passkeys can come later                             |
+| Allowlist in an environment variable                        | BandUp starts with one learner; adding someone is a setting, not a sign-up page. The form answers the same for every address  |
+| Session checked on the server, the proxy only redirects     | The proxy reads the cookie for a quick redirect; pages and actions still verify the session and the allowlist                 |
+| Rate limits stored in the database                          | Memory limits reset per serverless instance; a table keeps them across instances                                              |
+| Session cookie cache for five minutes                       | Most requests skip the session query; the allowlist is still checked on every request                                         |
 
 ## Follow-ups
 

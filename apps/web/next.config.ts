@@ -7,6 +7,9 @@ try {
   // No root .env: rely on the environment.
 }
 
-const nextConfig: NextConfig = {};
+const nextConfig: NextConfig = {
+  // Database drivers load native or WebAssembly code; keep them out of the bundle.
+  serverExternalPackages: ["@electric-sql/pglite", "pg"],
+};
 
 export default nextConfig;

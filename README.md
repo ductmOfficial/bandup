@@ -69,13 +69,19 @@ cp .env.example .env
 
 `.env` and `.env.*` are ignored by git; only `.env.example` is committed.
 
-| Variable            | Required | Default                                             | What it does                                                  |
-| ------------------- | -------- | --------------------------------------------------- | ------------------------------------------------------------- |
-| `POSTGRES_USER`     | no       | `postgres`                                          | Superuser created in the container                            |
-| `POSTGRES_PASSWORD` | no       | `postgres`                                          | Its password (local development only)                         |
-| `POSTGRES_DB`       | no       | `app`                                               | Database created on first start                               |
-| `POSTGRES_PORT`     | no       | `5434`                                              | Port published on `127.0.0.1`                                 |
-| `DATABASE_URL`      | no       | `postgresql://postgres:postgres@localhost:5434/app` | Connection string; `pglite:.data/pglite` works without Docker |
+| Variable                | Required      | Default                                             | What it does                                                                              |
+| ----------------------- | ------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `POSTGRES_USER`         | no            | `postgres`                                          | Superuser created in the container                                                        |
+| `POSTGRES_PASSWORD`     | no            | `postgres`                                          | Its password (local development only)                                                     |
+| `POSTGRES_DB`           | no            | `app`                                               | Database created on first start                                                           |
+| `POSTGRES_PORT`         | no            | `5434`                                              | Port published on `127.0.0.1`                                                             |
+| `DATABASE_URL`          | no            | `postgresql://postgres:postgres@localhost:5434/app` | Connection string; `pglite:.data/pglite` works without Docker                             |
+| `BETTER_AUTH_SECRET`    | in production | none                                                | Signs sessions: `openssl rand -base64 32`                                                 |
+| `BETTER_AUTH_URL`       | no            | Vercel's URL                                        | The address sign-in links point to, for example `http://localhost:3000`                   |
+| `BANDUP_ALLOWED_EMAILS` | yes           | empty (nobody)                                      | Comma-separated addresses that may sign in                                                |
+| `RESEND_API_KEY`        | in production | none                                                | Sends the sign-in email through Resend; without it the link is printed in the dev console |
+| `MAIL_FROM`             | no            | `BandUp <onboarding@resend.dev>`                    | Sender of the sign-in email                                                               |
+| `MAIL_OUTBOX`           | no            | none                                                | Writes emails to this file instead (tests)                                                |
 
 ## Testing
 

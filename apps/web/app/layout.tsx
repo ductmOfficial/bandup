@@ -8,6 +8,7 @@ import { NavLinks } from "../components/NavLinks";
 import { I18nProvider } from "../lib/i18n/client";
 import { getI18n } from "../lib/i18n/server";
 import { getTheme } from "../lib/preferences";
+import { getViewer } from "../lib/session";
 import { themeAttribute } from "../lib/theme";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -27,7 +28,7 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   // The theme chosen in Settings is rendered on the server, so the page never flashes.
-  const [theme, { t, locale }] = await Promise.all([getTheme(), getI18n()]);
+  const [theme, { t, locale }, viewer] = await Promise.all([getTheme(), getI18n(), getViewer()]);
   return (
     <html lang={locale} data-theme={themeAttribute(theme)}>
       <body className="min-h-dvh bg-sen-bg text-sen-fg antialiased">
@@ -43,9 +44,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               <Link href="/" className="text-lg font-bold">
                 BandUp
               </Link>
-              <nav aria-label={t("app.mainNav")}>
-                <NavLinks />
-              </nav>
+              {/* Signed out (the sign-in page), there is nowhere to go: no navigation. */}
+              {viewer && (
+                <nav aria-label={t("app.mainNav")}>
+                  <NavLinks />
+                </nav>
+              )}
             </div>
           </header>
           <main id="main" className="mx-auto max-w-5xl px-4 py-8">

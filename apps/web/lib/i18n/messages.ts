@@ -24,6 +24,28 @@ export const vi = {
   "settings.themeDark": "Tối",
   "settings.language": "Ngôn ngữ",
 
+  "settings.account": "Tài khoản",
+  "settings.signedInAs": "Đang đăng nhập: {email}",
+  "settings.signOut": "Đăng xuất",
+
+  "signIn.title": "Đăng nhập",
+  "signIn.intro": "Nhập email, BandUp sẽ gửi cho bạn một link để đăng nhập.",
+  "signIn.email": "Email",
+  "signIn.submit": "Gửi link đăng nhập",
+  "signIn.sending": "Đang gửi…",
+  "signIn.sent":
+    "Nếu {email} được phép dùng BandUp, link đăng nhập đã được gửi tới đó. Link dùng được một lần trong {minutes} phút.",
+  "signIn.invalidEmail": "Email chưa đúng, ví dụ ten@example.com.",
+  "signIn.linkExpired": "Link đăng nhập đã hết hạn hoặc đã được dùng. Gửi link mới bên dưới.",
+  "signIn.tooMany": "Gửi quá nhiều lần. Thử lại sau một phút.",
+  "signIn.failed": "Chưa gửi được email. Thử lại sau.",
+
+  "mail.subject": "Đăng nhập BandUp",
+  "mail.intro": "Bấm nút bên dưới để đăng nhập BandUp.",
+  "mail.button": "Đăng nhập",
+  "mail.expiry": "Link dùng được một lần trong {minutes} phút.",
+  "mail.ignore": "Nếu bạn không yêu cầu, có thể bỏ qua email này.",
+
   "notFound.title": "Không tìm thấy trang",
   "notFound.back": "Về trang Hôm nay",
 } as const;
@@ -52,6 +74,28 @@ export const en: Messages = {
   "settings.themeLight": "Light",
   "settings.themeDark": "Dark",
   "settings.language": "Language",
+
+  "settings.account": "Account",
+  "settings.signedInAs": "Signed in as {email}",
+  "settings.signOut": "Sign out",
+
+  "signIn.title": "Sign in",
+  "signIn.intro": "Enter your email and BandUp will send you a link to sign in.",
+  "signIn.email": "Email",
+  "signIn.submit": "Send sign-in link",
+  "signIn.sending": "Sending…",
+  "signIn.sent":
+    "If {email} may use BandUp, a sign-in link is on its way there. It works once, for {minutes} minutes.",
+  "signIn.invalidEmail": "This is not an email address, for example name@example.com.",
+  "signIn.linkExpired": "That sign-in link has expired or was already used. Send a new one below.",
+  "signIn.tooMany": "Too many attempts. Try again in a minute.",
+  "signIn.failed": "The email could not be sent. Try again later.",
+
+  "mail.subject": "Sign in to BandUp",
+  "mail.intro": "Use the button below to sign in to BandUp.",
+  "mail.button": "Sign in",
+  "mail.expiry": "The link works once, for {minutes} minutes.",
+  "mail.ignore": "If you did not ask for it, you can ignore this email.",
 
   "notFound.title": "Page not found",
   "notFound.back": "Back to Today",
