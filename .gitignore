@@ -29,3 +29,10 @@ README.vi.md
 
 # Written by `next dev`; not part of the project
 apps/web/AGENTS.md
+
+# End-to-end tests: databases, stored session, outbox, reports
+.e2e-db/
+.e2e-outbox.jsonl
+apps/web/e2e/.auth/
+playwright-report/
+test-results/

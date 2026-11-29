@@ -25,6 +25,7 @@ BandUp is a practice coach for IELTS-style writing and speaking. This repo was c
 | 3   | `apps/web` on Sen UI: light, dark or system theme, Vietnamese and English  | `feat/web-app` | ✅     |
 | 4   | `@bandup/db`: Drizzle schema for sign-in, migrations, PostgreSQL or PGlite | `feat/db`      | ✅     |
 | 5   | Sign-in by email link with Better Auth, limited to an allowlist            | `feat/auth`    | ✅     |
+| 6   | Playwright and axe tests, `Browser` job in CI                              | `ci/browser`   | ✅     |
 
 ## Decisions
 
@@ -45,6 +46,9 @@ BandUp is a practice coach for IELTS-style writing and speaking. This repo was c
 | Session checked on the server, the proxy only redirects     | The proxy reads the cookie for a quick redirect; pages and actions still verify the session and the allowlist                 |
 | Rate limits stored in the database                          | Memory limits reset per serverless instance; a table keeps them across instances                                              |
 | Session cookie cache for five minutes                       | Most requests skip the session query; the allowlist is still checked on every request                                         |
+| Sign-in tests through the real flow                         | The setup project requests a link, reads it from the test outbox and stores the session for the other tests                   |
+| E2E on a fresh PGlite database                              | Tests are independent of any local data; flows that change state run once, accessibility runs on desktop and mobile           |
+| Browser checks with the runner's Chrome                     | No browser download and no apt packages in CI; Playwright's Chromium stays the fallback                                       |
 
 ## Follow-ups
 
