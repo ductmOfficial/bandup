@@ -1,0 +1,23 @@
+/* Sen UI sits above Tailwind's base styles and below its utilities, so a utility class on a
+   Sen UI component still wins. Declared first: the first statement fixes the layer order. */
+@layer theme, base, sen, components, utilities;
+
+@import "tailwindcss";
+@import "@ductmofficial/sen-ui/styles.css";
+@import "@ductmofficial/sen-ui/tailwind.css";
+
+html {
+  color-scheme: light dark;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--sen-font-family);
+}

@@ -18,17 +18,23 @@ BandUp is a practice coach for IELTS-style writing and speaking. This repo was c
 
 ## Steps
 
-| #   | Step                                                                 | Branch        | Status |
-| --- | -------------------------------------------------------------------- | ------------- | ------ |
-| 1   | Repository from the `ductran-starter` template                       | `main`        | ✅     |
-| 2   | Rename to `bandup`, drop the sample package, PostgreSQL on port 5434 | `chore/setup` | 🔄     |
+| #   | Step                                                                      | Branch         | Status |
+| --- | ------------------------------------------------------------------------- | -------------- | ------ |
+| 1   | Repository from the `ductran-starter` template                            | `main`         | ✅     |
+| 2   | Rename to `bandup`, drop the sample package, PostgreSQL on port 5434      | `chore/setup`  | ✅     |
+| 3   | `apps/web` on Sen UI: light, dark or system theme, Vietnamese and English | `feat/web-app` | ✅     |
 
 ## Decisions
 
-| Decision                                  | Reason                                                                               |
-| ----------------------------------------- | ------------------------------------------------------------------------------------ |
-| PostgreSQL on port 5434                   | Runs next to other local projects on 5432 and 5433                                   |
-| The specification lives in the repository | `docs/SPEC.md` is the source of truth for scope; decisions get an ADR in `docs/adr/` |
+| Decision                                                    | Reason                                                                                                                        |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| PostgreSQL on port 5434                                     | Runs next to other local projects on 5432 and 5433                                                                            |
+| The specification lives in the repository                   | `docs/SPEC.md` is the source of truth for scope; decisions get an ADR in `docs/adr/`                                          |
+| Sen UI tokens drive the colors                              | Tailwind utilities from `@ductmofficial/sen-ui/tailwind.css` follow the light and dark themes with no app palette to maintain |
+| Theme kept in a cookie and applied on the server            | The page never flashes the wrong theme on load; "System" removes the cookie and follows the device                            |
+| Language from a cookie, then the browser; no locale in URLs | URLs stay short; Vietnamese is the fallback                                                                                   |
+| Flat dictionaries, Vietnamese as the reference              | TypeScript rejects unknown keys; a unit test keeps English on the same keys and placeholders                                  |
+| Exact versions for direct dependencies                      | Updates arrive as reviewed Dependabot pull requests; every version used is at least 14 days old                               |
 
 ## Follow-ups
 
