@@ -18,11 +18,12 @@ BandUp is a practice coach for IELTS-style writing and speaking. This repo was c
 
 ## Steps
 
-| #   | Step                                                                      | Branch         | Status |
-| --- | ------------------------------------------------------------------------- | -------------- | ------ |
-| 1   | Repository from the `ductran-starter` template                            | `main`         | ✅     |
-| 2   | Rename to `bandup`, drop the sample package, PostgreSQL on port 5434      | `chore/setup`  | ✅     |
-| 3   | `apps/web` on Sen UI: light, dark or system theme, Vietnamese and English | `feat/web-app` | ✅     |
+| #   | Step                                                                       | Branch         | Status |
+| --- | -------------------------------------------------------------------------- | -------------- | ------ |
+| 1   | Repository from the `ductran-starter` template                             | `main`         | ✅     |
+| 2   | Rename to `bandup`, drop the sample package, PostgreSQL on port 5434       | `chore/setup`  | ✅     |
+| 3   | `apps/web` on Sen UI: light, dark or system theme, Vietnamese and English  | `feat/web-app` | ✅     |
+| 4   | `@bandup/db`: Drizzle schema for sign-in, migrations, PostgreSQL or PGlite | `feat/db`      | ✅     |
 
 ## Decisions
 
@@ -35,6 +36,9 @@ BandUp is a practice coach for IELTS-style writing and speaking. This repo was c
 | Language from a cookie, then the browser; no locale in URLs | URLs stay short; Vietnamese is the fallback                                                                                   |
 | Flat dictionaries, Vietnamese as the reference              | TypeScript rejects unknown keys; a unit test keeps English on the same keys and placeholders                                  |
 | Exact versions for direct dependencies                      | Updates arrive as reviewed Dependabot pull requests; every version used is at least 14 days old                               |
+| PGlite next to PostgreSQL                                   | The same Drizzle code runs on both; tests, E2E and Docker-free local runs use PGlite                                          |
+| Migrations only add                                         | Every deployment migrates before going live; renaming or dropping a column takes two releases                                 |
+| CI runs tests with coverage                                 | The 90% thresholds fail the build instead of only being reported                                                              |
 
 ## Follow-ups
 
