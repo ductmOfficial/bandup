@@ -13,7 +13,9 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
+    "@bandup/db": "workspace:*",
     "@ductmofficial/sen-ui": "0.5.0",
+    "better-auth": "1.7.25",
     "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",

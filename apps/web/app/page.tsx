@@ -1,6 +1,8 @@
 import { getI18n } from "../lib/i18n/server";
+import { requireViewer } from "../lib/session";
 
 export default async function TodayPage() {
+  await requireViewer();
   const { t } = await getI18n();
   return (
     <>
